@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+    <PreferenceCategory android:title="@string/category_target">
+        <SwitchPreference
+            android:key="enable_overlay"
+            android:title="@string/enable_overlay_title"
+            android:summary="@string/enable_overlay_summary"
+            android:defaultValue="false" />
+
+        <MultiSelectListPreference
+            android:key="target_app"
+            android:title="@string/target_app_title"
+            android:summary="Not set"
+            android:dialogTitle="@string/target_app_title" />
+    </PreferenceCategory>
+</PreferenceScreen>

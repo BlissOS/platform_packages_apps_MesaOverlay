@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+    <PreferenceCategory android:title="@string/options_category_visibility">
+        <SwitchPreference android:key="opt_device" android:title="@string/opt_device" android:defaultValue="true" />
+        <SwitchPreference android:key="opt_format" android:title="@string/opt_format" android:defaultValue="true" />
+        <SwitchPreference android:key="opt_fps" android:title="@string/opt_fps" android:defaultValue="true" />
+        <SwitchPreference android:key="opt_frame_timing" android:title="@string/opt_frame_timing" android:defaultValue="true" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="@string/options_category_counters">
+        <SwitchPreference android:key="opt_cpu" android:title="@string/opt_cpu" android:defaultValue="false" />
+        <SwitchPreference android:key="opt_cpu_task" android:title="@string/opt_cpu_task" android:defaultValue="false" />
+        <SwitchPreference android:key="opt_frame" android:title="@string/opt_frame" android:defaultValue="false" />
+        <SwitchPreference android:key="opt_submit" android:title="@string/opt_submit" android:defaultValue="false" />
+        <SwitchPreference android:key="opt_draw" android:title="@string/opt_draw" android:defaultValue="false" />
+        <SwitchPreference android:key="opt_draw_indexed" android:title="@string/opt_draw_indexed" android:defaultValue="false" />
+        <SwitchPreference android:key="opt_draw_indirect" android:title="@string/opt_draw_indirect" android:defaultValue="false" />
+        <SwitchPreference android:key="opt_draw_indexed_indirect" android:title="@string/opt_draw_indexed_indirect" android:defaultValue="false" />
+        <SwitchPreference android:key="opt_draw_indirect_count" android:title="@string/opt_draw_indirect_count" android:defaultValue="false" />
+        <SwitchPreference android:key="opt_draw_indexed_indirect_count" android:title="@string/opt_draw_indexed_indirect_count" android:defaultValue="false" />
+        <SwitchPreference android:key="opt_dispatch" android:title="@string/opt_dispatch" android:defaultValue="false" />
+        <SwitchPreference android:key="opt_dispatch_indirect" android:title="@string/opt_dispatch_indirect" android:defaultValue="false" />
+        <SwitchPreference android:key="opt_pipeline_graphics" android:title="@string/opt_pipeline_graphics" android:defaultValue="false" />
+        <SwitchPreference android:key="opt_pipeline_compute" android:title="@string/opt_pipeline_compute" android:defaultValue="false" />
+        <SwitchPreference android:key="opt_pipeline_raytracing" android:title="@string/opt_pipeline_raytracing" android:defaultValue="false" />
+        <SwitchPreference android:key="opt_acquire" android:title="@string/opt_acquire" android:defaultValue="false" />
+        <SwitchPreference android:key="opt_acquire_timing" android:title="@string/opt_acquire_timing" android:defaultValue="false" />
+        <SwitchPreference android:key="opt_present_timing" android:title="@string/opt_present_timing" android:defaultValue="false" />
+        <SwitchPreference android:key="opt_vertices" android:title="@string/opt_vertices" android:defaultValue="false" />
+        <SwitchPreference android:key="opt_primitives" android:title="@string/opt_primitives" android:defaultValue="false" />
+        <SwitchPreference android:key="opt_vert_invocations" android:title="@string/opt_vert_invocations" android:defaultValue="false" />
+        <SwitchPreference android:key="opt_geom_invocations" android:title="@string/opt_geom_invocations" android:defaultValue="false" />
+        <SwitchPreference android:key="opt_geom_primitives" android:title="@string/opt_geom_primitives" android:defaultValue="false" />
+        <SwitchPreference android:key="opt_clip_invocations" android:title="@string/opt_clip_invocations" android:defaultValue="false" />
+        <SwitchPreference android:key="opt_clip_primitives" android:title="@string/opt_clip_primitives" android:defaultValue="false" />
+        <SwitchPreference android:key="opt_frag_invocations" android:title="@string/opt_frag_invocations" android:defaultValue="false" />
+        <SwitchPreference android:key="opt_tess_ctrl_patches" android:title="@string/opt_tess_ctrl_patches" android:defaultValue="false" />
+        <SwitchPreference android:key="opt_tess_eval_invocations" android:title="@string/opt_tess_eval_invocations" android:defaultValue="false" />
+        <SwitchPreference android:key="opt_compute_invocations" android:title="@string/opt_compute_invocations" android:defaultValue="false" />
+        <SwitchPreference android:key="opt_gpu_timing" android:title="@string/opt_gpu_timing" android:defaultValue="false" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="@string/options_category_custom">
+        <EditTextPreference android:key="custom_fps_sampling_period" android:title="@string/opt_fps_sampling_period" android:inputType="number" />
+        <ListPreference android:key="custom_position" android:title="@string/opt_position" android:entries="@array/position_entries" android:entryValues="@array/position_values" android:defaultValue="top-left" />
+        <EditTextPreference android:key="custom_width" android:title="@string/opt_width" android:inputType="number" />
+        <EditTextPreference android:key="custom_height" android:title="@string/opt_height" android:inputType="number" />
+        <SwitchPreference android:key="custom_no_display" android:title="@string/opt_no_display" android:defaultValue="false" />
+    </PreferenceCategory>
+</PreferenceScreen>

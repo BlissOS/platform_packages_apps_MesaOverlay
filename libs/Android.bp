@@ -1,0 +1,14 @@
+cc_prebuilt_library_shared {
+    name: "libVkLayer_MESA_overlay",
+    stem: "libVkLayer_MESA_overlay",
+    arch: {
+        x86: {
+            srcs: ["x86/libVkLayer_MESA_overlay.so"],
+        },
+        x86_64: {
+            srcs: ["x86_64/libVkLayer_MESA_overlay.so"],
+        },
+    },
+    system_ext_specific: true,
+    check_elf_files: false,
+}

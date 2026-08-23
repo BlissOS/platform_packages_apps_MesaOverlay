@@ -1,0 +1,83 @@
+<resources>
+    <string name="app_name">Mesa Overlay</string>
+
+    <string name="category_about">About</string>
+    <string name="about_mesa_what">Mesa Overlay is a Vulkan layer that provides HUD statistics (FPS, CPU, GPU, Frame timing, etc) on top of your application rendering.</string>
+    <string name="about_mesa_who">Developed by the Mesa3D project and ported to Android by BlissLabs.</string>
+    <string name="about_mesa_copyright">Copyright (C) 2026 BlissLabs</string>
+
+    <string name="category_target">Target Application</string>
+    <string name="enable_overlay_title">Enable Master Switch</string>
+    <string name="enable_overlay_summary">Globally enable the overlay</string>
+    <string name="target_app_title">Select App</string>
+    <string name="target_app_summary">Choose which app will display the overlay</string>
+
+    <string name="options_category_visibility">Visibility Options</string>
+    <string name="options_category_counters">Counter Options</string>
+    <string name="options_category_custom">Customization</string>
+
+    <!-- CUSTOM OPTIONS -->
+    <string name="opt_fps_sampling_period">FPS Sampling Period (us)</string>
+    <string name="opt_output_file">Output File Path</string>
+    <string name="opt_position">Overlay Position</string>
+    <string name="opt_width">Overlay Width</string>
+    <string name="opt_height">Overlay Height</string>
+    <string name="opt_no_display">Disable Display</string>
+    <string name="opt_control">Socket Control Path</string>
+
+    <!-- BOOLEAN OPTIONS -->
+    <string name="opt_device">Device Info</string>
+    <string name="opt_cpu">Total CPU Load</string>
+    <string name="opt_cpu_task">App CPU Load</string>
+    <string name="opt_format">Format</string>
+    <string name="opt_fps">FPS</string>
+    <string name="opt_frame">Frame Count</string>
+    <string name="opt_frame_timing">Frame Timing</string>
+    <string name="opt_submit">Submit Count</string>
+    <string name="opt_draw">Draw Count</string>
+    <string name="opt_draw_indexed">Draw Indexed Count</string>
+    <string name="opt_draw_indirect">Draw Indirect Count</string>
+    <string name="opt_draw_indexed_indirect">Draw Indexed Indirect Count</string>
+    <string name="opt_draw_indirect_count">Draw Indirect Count (VK_KHR_draw_indirect_count)</string>
+    <string name="opt_draw_indexed_indirect_count">Draw Indexed Indirect Count (VK_KHR_draw_indirect_count)</string>
+    <string name="opt_dispatch">Dispatch Count</string>
+    <string name="opt_dispatch_indirect">Dispatch Indirect Count</string>
+    <string name="opt_pipeline_graphics">Graphics Pipelines</string>
+    <string name="opt_pipeline_compute">Compute Pipelines</string>
+    <string name="opt_pipeline_raytracing">Raytracing Pipelines</string>
+    <string name="opt_acquire">Acquire Count</string>
+    <string name="opt_acquire_timing">Acquire Timing</string>
+    <string name="opt_present_timing">Present Timing</string>
+    <string name="opt_vertices">Vertices</string>
+    <string name="opt_primitives">Primitives</string>
+    <string name="opt_vert_invocations">Vertex Shader Invocations</string>
+    <string name="opt_geom_invocations">Geometry Shader Invocations</string>
+    <string name="opt_geom_primitives">Geometry Shader Primitives</string>
+    <string name="opt_clip_invocations">Clip Invocations</string>
+    <string name="opt_clip_primitives">Clip Primitives</string>
+    <string name="opt_frag_invocations">Fragment Shader Invocations</string>
+    <string name="opt_tess_ctrl_patches">Tessellation Control Patches</string>
+    <string name="opt_tess_eval_invocations">Tessellation Evaluation Invocations</string>
+    <string name="opt_compute_invocations">Compute Shader Invocations</string>
+    <string name="opt_gpu_timing">GPU Timing</string>
+
+    <string name="category_benchmark">Benchmark &amp; Control</string>
+    <string name="benchmark_status">Connection Status</string>
+    <string name="benchmark_test">Test Connection</string>
+    <string name="benchmark_start">Start Capture</string>
+    <string name="benchmark_stop">Stop Capture</string>
+
+    <string-array name="position_entries">
+        <item>Top Left</item>
+        <item>Top Right</item>
+        <item>Bottom Left</item>
+        <item>Bottom Right</item>
+    </string-array>
+
+    <string-array name="position_values">
+        <item>top-left</item>
+        <item>top-right</item>
+        <item>bottom-left</item>
+        <item>bottom-right</item>
+    </string-array>
+</resources>

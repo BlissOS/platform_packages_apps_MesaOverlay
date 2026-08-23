@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <PreferenceCategory android:title="Configuration">
+        <Preference
+            android:key="menu_general"
+            android:title="General Settings"
+            android:summary="Enable overlay and select target apps"
+            android:icon="@android:drawable/ic_menu_preferences"
+            app:fragment="org.blisslabs.mesaoverlay.fragments.GeneralFragment" />
+            
+        <Preference
+            android:key="menu_configuration"
+            android:title="Overlay Configuration"
+            android:summary="Customize overlay metrics, layout, and visibility"
+            android:icon="@android:drawable/ic_menu_view"
+            app:fragment="org.blisslabs.mesaoverlay.fragments.ConfigurationFragment" />
+            
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/category_about">
+        <org.blisslabs.mesaoverlay.preferences.AboutPreference
+            android:key="about_mesaoverlay_custom" />
+    </PreferenceCategory>
+
+</PreferenceScreen>

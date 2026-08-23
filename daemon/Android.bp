@@ -1,0 +1,6 @@
+cc_binary {
+    name: "mesa_overlay_daemon",
+    srcs: ["mesa_overlay_daemon.c"],
+    system_ext_specific: true,
+    init_rc: ["mesa_overlay_daemon.rc"],
+}
