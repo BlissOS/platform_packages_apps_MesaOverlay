@@ -32,7 +32,7 @@ PRODUCT_PACKAGES += \
 ```
 - You will need to apply these patches/commits for SELinux and property parsing to work correctly:
   - Frameworks Native patch: [TODO: Add frameworks/native commit URL here]
-  - SEPolicy additions: [TODO: Add device/bliss/sepolicy commit URL here]
+  - SEPolicy additions: Requires defining `ctl_mesa_overlay_daemon_prop` for `ctl.start`/`ctl.stop`, and mapping `init.svc.mesa_overlay_daemon` to `init_service_status_prop` (as seen in `device/bliss/sepolicy`).
 
 ## License
 

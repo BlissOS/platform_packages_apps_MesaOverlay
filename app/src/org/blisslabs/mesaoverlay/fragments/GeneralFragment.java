@@ -6,8 +6,11 @@ import android.content.SharedPreferences;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.os.SystemProperties;
 import androidx.preference.ListPreference;
+import androidx.preference.Preference;
 import androidx.preference.PreferenceFragmentCompat;
 import androidx.preference.SwitchPreference;
 
@@ -25,6 +28,17 @@ public class GeneralFragment extends PreferenceFragmentCompat implements SharedP
 
     private SwitchPreference mEnableOverlayPref;
     private androidx.preference.MultiSelectListPreference mTargetAppPref;
+    private SwitchPreference mEnableDaemonPref;
+    private Preference mDaemonStatusPref;
+    
+    private final Handler mHandler = new Handler(Looper.getMainLooper());
+    private final Runnable mStatusUpdater = new Runnable() {
+        @Override
+        public void run() {
+            updateDaemonStatus();
+            mHandler.postDelayed(this, 1000);
+        }
+    };
 
     @Override
     public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
@@ -32,6 +46,8 @@ public class GeneralFragment extends PreferenceFragmentCompat implements SharedP
         
         mEnableOverlayPref = findPreference("enable_overlay");
         mTargetAppPref = findPreference("target_app");
+        mEnableDaemonPref = findPreference("enable_daemon");
+        mDaemonStatusPref = findPreference("daemon_status");
         
         populateAppList();
         
@@ -46,9 +62,27 @@ public class GeneralFragment extends PreferenceFragmentCompat implements SharedP
             mTargetAppPref.setSummary("Not set");
         }
         
+        updateDaemonStatus();
+        
         // Start the service if not running
         Intent serviceIntent = new Intent(getContext(), OverlayService.class);
         getContext().startService(serviceIntent);
+    }
+    
+    private void updateDaemonStatus() {
+        if (mDaemonStatusPref == null) return;
+        String status = SystemProperties.get("init.svc.mesa_overlay_daemon", "stopped");
+        if ("running".equals(status)) {
+            mDaemonStatusPref.setSummary("Running");
+            if (mEnableDaemonPref != null && !mEnableDaemonPref.isChecked()) {
+                mEnableDaemonPref.setChecked(true);
+            }
+        } else {
+            mDaemonStatusPref.setSummary("Stopped");
+            if (mEnableDaemonPref != null && mEnableDaemonPref.isChecked()) {
+                mEnableDaemonPref.setChecked(false);
+            }
+        }
     }
     
     private void populateAppList() {
@@ -57,7 +91,6 @@ public class GeneralFragment extends PreferenceFragmentCompat implements SharedP
         
         List<AppEntry> apps = new ArrayList<>();
         for (ApplicationInfo info : packages) {
-            // Only show apps with a launcher intent or third party apps (simplification)
             if (pm.getLaunchIntentForPackage(info.packageName) != null) {
                 apps.add(new AppEntry(info.loadLabel(pm).toString(), info.packageName));
             }
@@ -94,12 +127,14 @@ public class GeneralFragment extends PreferenceFragmentCompat implements SharedP
     public void onResume() {
         super.onResume();
         getPreferenceManager().getSharedPreferences().registerOnSharedPreferenceChangeListener(this);
+        mHandler.post(mStatusUpdater);
     }
 
     @Override
     public void onPause() {
         super.onPause();
         getPreferenceManager().getSharedPreferences().unregisterOnSharedPreferenceChangeListener(this);
+        mHandler.removeCallbacks(mStatusUpdater);
     }
 
     @Override
@@ -107,6 +142,25 @@ public class GeneralFragment extends PreferenceFragmentCompat implements SharedP
         if ("enable_overlay".equals(key)) {
             boolean enabled = sharedPreferences.getBoolean("enable_overlay", false);
             SystemProperties.set(PERSIST_ENABLED, enabled ? "true" : "false");
+        }
+        
+        if ("enable_daemon".equals(key)) {
+            boolean enabled = sharedPreferences.getBoolean("enable_daemon", false);
+            if (!enabled) {
+                boolean isCpuViewEnabled = sharedPreferences.getBoolean("opt_cpu", false);
+                if (isCpuViewEnabled) {
+                    new Handler(Looper.getMainLooper()).post(() -> 
+                        android.widget.Toast.makeText(getContext(), 
+                        "Disable Total CPU Load to disable the service", 
+                        android.widget.Toast.LENGTH_LONG).show()
+                    );
+                    if (mEnableDaemonPref != null) {
+                        mEnableDaemonPref.setChecked(true);
+                    }
+                    return;
+                }
+            }
+            SystemProperties.set(enabled ? "ctl.start" : "ctl.stop", "mesa_overlay_daemon");
         }
         
         if ("target_app".equals(key)) {

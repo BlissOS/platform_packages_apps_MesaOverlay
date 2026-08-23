@@ -18,7 +18,8 @@ When creating or modifying commits for this repository, **you MUST strictly foll
    - Write a detailed explanation of the problem, why the change is necessary, and how it was implemented.
    - Wrap the body text at **72 characters**.
    - Leave a blank line after the body.
-   - End with a `Signed-off-by: Your Name <email>` line.
+   - If an AI agent assisted with the commit, add an `Assisted-by: <Agent Name>` trailer.
+   - End with a `Signed-off-by: Your Name <email>` line at the very bottom.
 
 2. **Commit History**:
    - Keep the git history clean. 

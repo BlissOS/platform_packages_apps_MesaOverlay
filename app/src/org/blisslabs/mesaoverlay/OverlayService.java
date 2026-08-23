@@ -176,6 +176,22 @@ public class OverlayService extends Service {
                         android.widget.Toast.LENGTH_LONG).show()
                     );
                 }
+                
+                boolean isCpuViewEnabled = prefs.getBoolean("opt_cpu", false);
+                String svcStatus = SystemProperties.get("init.svc.mesa_overlay_daemon", "stopped");
+                if (isCpuViewEnabled && !"running".equals(svcStatus)) {
+                    SystemProperties.set("ctl.start", "mesa_overlay_daemon");
+                    prefs.edit().putBoolean("enable_daemon", true).apply();
+                    
+                    // The daemon might take a second to start. If this was a manual UI change,
+                    // we can warn them it wasn't running.
+                    new Handler(Looper.getMainLooper()).post(() -> 
+                        android.widget.Toast.makeText(OverlayService.this, 
+                        "Starting daemon for CPU metrics...", 
+                        android.widget.Toast.LENGTH_SHORT).show()
+                    );
+                }
+                
                 SystemProperties.set(PROP_OVERLAY_CONFIG, configStr);
                 SystemProperties.set(PROP_OVERLAY_CONFIG_ALT, configStr);
             } else {

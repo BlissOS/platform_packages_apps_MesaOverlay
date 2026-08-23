@@ -12,6 +12,11 @@
     <string name="target_app_title">Select App</string>
     <string name="target_app_summary">Choose which app will display the overlay</string>
 
+    <string name="category_daemon">Daemon Configuration</string>
+    <string name="enable_daemon_title">Enable Mesa Daemon</string>
+    <string name="enable_daemon_summary">Required for Total CPU Load metrics</string>
+    <string name="daemon_status_title">Daemon Status</string>
+
     <string name="options_category_visibility">Visibility Options</string>
     <string name="options_category_counters">Counter Options</string>
     <string name="options_category_custom">Customization</string>
