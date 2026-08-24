@@ -57,9 +57,9 @@ public class GeneralFragment extends PreferenceFragmentCompat implements SharedP
 
         java.util.Set<String> currentApps = getPreferenceManager().getSharedPreferences().getStringSet("target_app", java.util.Collections.emptySet());
         if (!currentApps.isEmpty()) {
-            mTargetAppPref.setSummary(currentApps.size() + " apps selected");
+            mTargetAppPref.setSummary(getContext().getString(R.string.apps_selected, currentApps.size()));
         } else {
-            mTargetAppPref.setSummary("Not set");
+            mTargetAppPref.setSummary(getContext().getString(R.string.not_set));
         }
         
         updateDaemonStatus();
@@ -73,12 +73,12 @@ public class GeneralFragment extends PreferenceFragmentCompat implements SharedP
         if (mDaemonStatusPref == null) return;
         String status = SystemProperties.get("init.svc.mesa_overlay_daemon", "stopped");
         if ("running".equals(status)) {
-            mDaemonStatusPref.setSummary("Running");
+            mDaemonStatusPref.setSummary(getContext().getString(R.string.daemon_status_running));
             if (mEnableDaemonPref != null && !mEnableDaemonPref.isChecked()) {
                 mEnableDaemonPref.setChecked(true);
             }
         } else {
-            mDaemonStatusPref.setSummary("Stopped");
+            mDaemonStatusPref.setSummary(getContext().getString(R.string.daemon_status_stopped));
             if (mEnableDaemonPref != null && mEnableDaemonPref.isChecked()) {
                 mEnableDaemonPref.setChecked(false);
             }
@@ -151,7 +151,7 @@ public class GeneralFragment extends PreferenceFragmentCompat implements SharedP
                 if (isCpuViewEnabled) {
                     new Handler(Looper.getMainLooper()).post(() -> 
                         android.widget.Toast.makeText(getContext(), 
-                        "Disable Total CPU Load to disable the service", 
+                        getContext().getString(R.string.warning_disable_cpu_load), 
                         android.widget.Toast.LENGTH_LONG).show()
                     );
                     if (mEnableDaemonPref != null) {
@@ -166,9 +166,9 @@ public class GeneralFragment extends PreferenceFragmentCompat implements SharedP
         if ("target_app".equals(key)) {
             java.util.Set<String> targetApps = sharedPreferences.getStringSet("target_app", java.util.Collections.emptySet());
             if (targetApps.isEmpty()) {
-                mTargetAppPref.setSummary("Not set");
+                mTargetAppPref.setSummary(getContext().getString(R.string.not_set));
             } else {
-                mTargetAppPref.setSummary(targetApps.size() + " apps selected");
+                mTargetAppPref.setSummary(getContext().getString(R.string.apps_selected, targetApps.size()));
             }
         }
         

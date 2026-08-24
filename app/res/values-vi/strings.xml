@@ -1,0 +1,105 @@
+<resources>
+    <string name="app_name">Mesa Overlay</string>
+
+    <string name="category_about">Giới thiệu</string>
+    <string name="about_mesa_what">Mesa Overlay là một lớp Vulkan hiển thị các thống kê HUD (FPS, CPU, GPU, Thời gian khung hình, v.v.) đè lên trên ứng dụng đang hiển thị.</string>
+    <string name="about_mesa_who">Được phát triển bởi dự án Mesa3D và được port lên Android bởi BlissLabs.</string>
+    <string name="about_mesa_copyright">Bản quyền (C) 2026 BlissLabs</string>
+
+    <string name="category_target">Ứng dụng mục tiêu</string>
+    <string name="enable_overlay_title">Bật công tắc chính</string>
+    <string name="enable_overlay_summary">Bật lớp phủ toàn cầu</string>
+    <string name="target_app_title">Chọn ứng dụng</string>
+    <string name="target_app_summary">Chọn ứng dụng sẽ hiển thị lớp phủ</string>
+
+    <string name="category_daemon">Cấu hình Daemon</string>
+    <string name="enable_daemon_title">Bật Mesa Daemon</string>
+    <string name="enable_daemon_summary">Bắt buộc để thống kê Tổng tải CPU</string>
+    <string name="daemon_status_title">Trạng thái Daemon</string>
+    
+    <!-- Dynamic status strings -->
+    <string name="apps_selected">Đã chọn %1$d ứng dụng</string>
+    <string name="not_set">Chưa thiết lập</string>
+    <string name="daemon_status_running">Đang chạy</string>
+    <string name="daemon_status_stopped">Đã dừng</string>
+    <string name="daemon_status_unknown">Không xác định</string>
+    <string name="warning_disable_cpu_load">Hãy tắt Tổng tải CPU để vô hiệu hóa dịch vụ</string>
+    <string name="warning_config_truncated">Cảnh báo: Cấu hình MesaOverlay đã vượt quá 91 ký tự và bị cắt bớt!</string>
+    <string name="starting_daemon_for_cpu">Đang khởi động daemon cho thống kê CPU...</string>
+
+    <!-- Main menu strings -->
+    <string name="main_category_configuration">Cấu hình</string>
+    <string name="main_menu_general_title">Cài đặt chung</string>
+    <string name="main_menu_general_summary">Bật lớp phủ và chọn ứng dụng mục tiêu</string>
+    <string name="main_menu_configuration_title">Cấu hình lớp phủ</string>
+    <string name="main_menu_configuration_summary">Tùy chỉnh thông số lớp phủ, bố cục và hiển thị</string>
+
+    <string name="options_category_visibility">Tùy chọn hiển thị</string>
+    <string name="options_category_counters">Tùy chọn bộ đếm</string>
+    <string name="options_category_custom">Tùy chỉnh</string>
+
+    <!-- CUSTOM OPTIONS -->
+    <string name="opt_fps_sampling_period">Chu kỳ lấy mẫu FPS (us)</string>
+    <string name="opt_output_file">Đường dẫn tệp đầu ra</string>
+    <string name="opt_position">Vị trí lớp phủ</string>
+    <string name="opt_width">Chiều rộng lớp phủ</string>
+    <string name="opt_height">Chiều cao lớp phủ</string>
+    <string name="opt_no_display">Vô hiệu hóa hiển thị</string>
+    <string name="opt_control">Đường dẫn điều khiển Socket</string>
+
+    <!-- BOOLEAN OPTIONS -->
+    <string name="opt_device">Thông tin thiết bị</string>
+    <string name="opt_cpu">Tổng tải CPU</string>
+    <string name="opt_cpu_task">Tải CPU ứng dụng</string>
+    <string name="opt_format">Định dạng</string>
+    <string name="opt_fps">FPS</string>
+    <string name="opt_frame">Số khung hình</string>
+    <string name="opt_frame_timing">Thời gian khung hình</string>
+    <string name="opt_submit">Số lần Gửi (Submit)</string>
+    <string name="opt_draw">Số lần Vẽ (Draw)</string>
+    <string name="opt_draw_indexed">Số lần Vẽ có chỉ mục</string>
+    <string name="opt_draw_indirect">Số lần Vẽ gián tiếp</string>
+    <string name="opt_draw_indexed_indirect">Số lần Vẽ gián tiếp có chỉ mục</string>
+    <string name="opt_draw_indirect_count">Số lần Vẽ gián tiếp (VK_KHR_draw_indirect_count)</string>
+    <string name="opt_draw_indexed_indirect_count">Số lần Vẽ gián tiếp có chỉ mục (VK_KHR_draw_indirect_count)</string>
+    <string name="opt_dispatch">Số lần Điều phối (Dispatch)</string>
+    <string name="opt_dispatch_indirect">Số lần Điều phối gián tiếp</string>
+    <string name="opt_pipeline_graphics">Pipelines Đồ họa</string>
+    <string name="opt_pipeline_compute">Pipelines Tính toán</string>
+    <string name="opt_pipeline_raytracing">Pipelines Dò tia</string>
+    <string name="opt_acquire">Số lần Tiếp nhận (Acquire)</string>
+    <string name="opt_acquire_timing">Thời gian Tiếp nhận</string>
+    <string name="opt_present_timing">Thời gian Trình diễn</string>
+    <string name="opt_vertices">Đỉnh (Vertices)</string>
+    <string name="opt_primitives">Nguyên thủy (Primitives)</string>
+    <string name="opt_vert_invocations">Gọi Shader Đỉnh (Vertex Shader Invocations)</string>
+    <string name="opt_geom_invocations">Gọi Shader Hình học (Geometry Shader Invocations)</string>
+    <string name="opt_geom_primitives">Nguyên thủy Shader Hình học</string>
+    <string name="opt_clip_invocations">Gọi Cắt (Clip Invocations)</string>
+    <string name="opt_clip_primitives">Nguyên thủy Cắt (Clip Primitives)</string>
+    <string name="opt_frag_invocations">Gọi Shader Mảnh (Fragment Shader Invocations)</string>
+    <string name="opt_tess_ctrl_patches">Mảnh Điều khiển Khảm (Tessellation Control Patches)</string>
+    <string name="opt_tess_eval_invocations">Gọi Đánh giá Khảm (Tessellation Evaluation Invocations)</string>
+    <string name="opt_compute_invocations">Gọi Shader Tính toán (Compute Shader Invocations)</string>
+    <string name="opt_gpu_timing">Thời gian GPU</string>
+
+    <string name="category_benchmark">Đánh giá hiệu năng &amp; Điều khiển</string>
+    <string name="benchmark_status">Trạng thái kết nối</string>
+    <string name="benchmark_test">Kiểm tra kết nối</string>
+    <string name="benchmark_start">Bắt đầu thu thập</string>
+    <string name="benchmark_stop">Dừng thu thập</string>
+
+    <string-array name="position_entries">
+        <item>Góc trên bên trái</item>
+        <item>Góc trên bên phải</item>
+        <item>Góc dưới bên trái</item>
+        <item>Góc dưới bên phải</item>
+    </string-array>
+
+    <string-array name="position_values">
+        <item>top-left</item>
+        <item>top-right</item>
+        <item>bottom-left</item>
+        <item>bottom-right</item>
+    </string-array>
+</resources>

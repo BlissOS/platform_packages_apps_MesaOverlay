@@ -16,6 +16,23 @@
     <string name="enable_daemon_title">Enable Mesa Daemon</string>
     <string name="enable_daemon_summary">Required for Total CPU Load metrics</string>
     <string name="daemon_status_title">Daemon Status</string>
+    
+    <!-- Dynamic status strings -->
+    <string name="apps_selected">%1$d apps selected</string>
+    <string name="not_set">Not set</string>
+    <string name="daemon_status_running">Running</string>
+    <string name="daemon_status_stopped">Stopped</string>
+    <string name="daemon_status_unknown">Unknown</string>
+    <string name="warning_disable_cpu_load">Disable Total CPU Load to disable the service</string>
+    <string name="warning_config_truncated">Warning: MesaOverlay config exceeded 91 characters and was truncated!</string>
+    <string name="starting_daemon_for_cpu">Starting daemon for CPU metrics...</string>
+
+    <!-- Main menu strings -->
+    <string name="main_category_configuration">Configuration</string>
+    <string name="main_menu_general_title">General Settings</string>
+    <string name="main_menu_general_summary">Enable overlay and select target apps</string>
+    <string name="main_menu_configuration_title">Overlay Configuration</string>
+    <string name="main_menu_configuration_summary">Customize overlay metrics, layout, and visibility</string>
 
     <string name="options_category_visibility">Visibility Options</string>
     <string name="options_category_counters">Counter Options</string>

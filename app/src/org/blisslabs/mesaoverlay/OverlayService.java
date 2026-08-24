@@ -172,7 +172,7 @@ public class OverlayService extends Service {
                     configStr = configStr.substring(0, 91);
                     new Handler(Looper.getMainLooper()).post(() -> 
                         android.widget.Toast.makeText(OverlayService.this, 
-                        "Warning: MesaOverlay config exceeded 91 characters and was truncated!", 
+                        this.getString(R.string.warning_config_truncated), 
                         android.widget.Toast.LENGTH_LONG).show()
                     );
                 }
@@ -187,7 +187,7 @@ public class OverlayService extends Service {
                     // we can warn them it wasn't running.
                     new Handler(Looper.getMainLooper()).post(() -> 
                         android.widget.Toast.makeText(OverlayService.this, 
-                        "Starting daemon for CPU metrics...", 
+                        this.getString(R.string.starting_daemon_for_cpu), 
                         android.widget.Toast.LENGTH_SHORT).show()
                     );
                 }
