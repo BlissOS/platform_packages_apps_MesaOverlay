@@ -13,7 +13,7 @@
     <string name="target_app_summary">Chọn ứng dụng sẽ hiển thị lớp phủ</string>
 
     <string name="category_daemon">Cấu hình Daemon</string>
-    <string name="enable_daemon_title">Bật Mesa Daemon</string>
+    <string name="enable_daemon_title">Bật Mesa Overlay Daemon</string>
     <string name="enable_daemon_summary">Bắt buộc để thống kê Tổng tải CPU</string>
     <string name="daemon_status_title">Trạng thái Daemon</string>
     

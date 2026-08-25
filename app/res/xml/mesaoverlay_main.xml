@@ -7,21 +7,21 @@
             android:key="menu_general"
             android:title="@string/main_menu_general_title"
             android:summary="@string/main_menu_general_summary"
-            android:icon="@android:drawable/ic_menu_preferences"
+            android:icon="@drawable/ic_settings"
             app:fragment="org.blisslabs.mesaoverlay.fragments.GeneralFragment" />
             
         <Preference
             android:key="menu_configuration"
             android:title="@string/main_menu_configuration_title"
             android:summary="@string/main_menu_configuration_summary"
-            android:icon="@android:drawable/ic_menu_view"
+            android:icon="@drawable/ic_layers"
             app:fragment="org.blisslabs.mesaoverlay.fragments.ConfigurationFragment" />
             
     </PreferenceCategory>
 
     <PreferenceCategory android:title="@string/category_about">
         <org.blisslabs.mesaoverlay.preferences.AboutPreference
-            android:key="about_mesaoverlay_custom" />
+            android:key="about_mesaoverlay_custom"/>
     </PreferenceCategory>
 
 </PreferenceScreen>
