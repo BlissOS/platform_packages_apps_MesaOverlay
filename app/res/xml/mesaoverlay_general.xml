@@ -5,7 +5,8 @@
             android:key="enable_overlay"
             android:title="@string/enable_overlay_title"
             android:summary="@string/enable_overlay_summary"
-            android:defaultValue="false" />
+            android:defaultValue="false"
+            android:persistent="false" />
 
         <MultiSelectListPreference
             android:key="target_app"
@@ -18,11 +19,13 @@
             android:key="enable_daemon"
             android:title="@string/enable_daemon_title"
             android:summary="@string/enable_daemon_summary"
-            android:defaultValue="false" />
+            android:defaultValue="false"
+            android:persistent="false" />
 
         <Preference
             android:key="daemon_status"
             android:title="@string/daemon_status_title"
-            android:summary="@string/daemon_status_unknown" />
+            android:summary="@string/daemon_status_unknown"
+            android:selectable="false" />
     </PreferenceCategory>
 </PreferenceScreen>

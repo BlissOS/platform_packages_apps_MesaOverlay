@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
     <PreferenceCategory android:title="@string/options_category_visibility">
         <SwitchPreference android:key="opt_device" android:title="@string/opt_device" android:defaultValue="true" />
         <SwitchPreference android:key="opt_format" android:title="@string/opt_format" android:defaultValue="true" />
@@ -39,10 +40,25 @@
         <SwitchPreference android:key="opt_gpu_timing" android:title="@string/opt_gpu_timing" android:defaultValue="false" />
     </PreferenceCategory>
     <PreferenceCategory android:title="@string/options_category_custom">
-        <EditTextPreference android:key="custom_fps_sampling_period" android:title="@string/opt_fps_sampling_period" android:inputType="number" />
-        <ListPreference android:key="custom_position" android:title="@string/opt_position" android:entries="@array/position_entries" android:entryValues="@array/position_values" android:defaultValue="top-left" />
-        <EditTextPreference android:key="custom_width" android:title="@string/opt_width" android:inputType="number" />
-        <EditTextPreference android:key="custom_height" android:title="@string/opt_height" android:inputType="number" />
-        <SwitchPreference android:key="custom_no_display" android:title="@string/opt_no_display" android:defaultValue="false" />
+        <EditTextPreference
+            android:key="custom_fps_sampling_period"
+            android:title="@string/opt_fps_sampling_period" />
+        <ListPreference
+            android:key="custom_position"
+            android:title="@string/opt_position"
+            android:entries="@array/position_entries"
+            android:entryValues="@array/position_values"
+            android:defaultValue="top-left"
+            app:useSimpleSummaryProvider="true" />
+        <EditTextPreference
+            android:key="custom_width"
+            android:title="@string/opt_width" />
+        <EditTextPreference
+            android:key="custom_height"
+            android:title="@string/opt_height" />
+        <SwitchPreference
+            android:key="custom_no_display"
+            android:title="@string/opt_no_display"
+            android:defaultValue="false" />
     </PreferenceCategory>
 </PreferenceScreen>

@@ -10,21 +10,23 @@
     <string name="enable_overlay_title">Enable Master Switch</string>
     <string name="enable_overlay_summary">Globally enable the overlay</string>
     <string name="target_app_title">Select App</string>
-    <string name="target_app_summary">Choose which app will display the overlay</string>
 
     <string name="category_daemon">Daemon Configuration</string>
     <string name="enable_daemon_title">Enable Mesa Overlay Daemon</string>
     <string name="enable_daemon_summary">Required for Total CPU Load metrics</string>
     <string name="daemon_status_title">Daemon Status</string>
-    
+
     <!-- Dynamic status strings -->
-    <string name="apps_selected">%1$d apps selected</string>
+    <plurals name="apps_selected">
+        <item quantity="one">%1$d app selected</item>
+        <item quantity="other">%1$d apps selected</item>
+    </plurals>
     <string name="not_set">Not set</string>
     <string name="daemon_status_running">Running</string>
+    <string name="daemon_status_restarting">Restarting</string>
     <string name="daemon_status_stopped">Stopped</string>
     <string name="daemon_status_unknown">Unknown</string>
     <string name="warning_disable_cpu_load">Disable Total CPU Load to disable the service</string>
-    <string name="warning_config_truncated">Warning: MesaOverlay config exceeded 91 characters and was truncated!</string>
     <string name="starting_daemon_for_cpu">Starting daemon for CPU metrics...</string>
 
     <!-- Main menu strings -->
@@ -39,13 +41,17 @@
     <string name="options_category_custom">Customization</string>
 
     <!-- CUSTOM OPTIONS -->
-    <string name="opt_fps_sampling_period">FPS Sampling Period (us)</string>
-    <string name="opt_output_file">Output File Path</string>
+    <string name="opt_fps_sampling_period">FPS Sampling Period (ms)</string>
     <string name="opt_position">Overlay Position</string>
     <string name="opt_width">Overlay Width</string>
     <string name="opt_height">Overlay Height</string>
     <string name="opt_no_display">Disable Display</string>
-    <string name="opt_control">Socket Control Path</string>
+
+    <string name="summary_ms_default">%1$d ms (Default)</string>
+    <string name="summary_ms_value">%1$d ms</string>
+    <string name="summary_px_default">%1$d px (Default)</string>
+    <string name="summary_px_value">%1$d px</string>
+    <string name="invalid_number_range">Please enter a number between %1$d and %2$d</string>
 
     <!-- BOOLEAN OPTIONS -->
     <string name="opt_device">Device Info</string>
@@ -82,12 +88,6 @@
     <string name="opt_tess_eval_invocations">Tessellation Evaluation Invocations</string>
     <string name="opt_compute_invocations">Compute Shader Invocations</string>
     <string name="opt_gpu_timing">GPU Timing</string>
-
-    <string name="category_benchmark">Benchmark &amp; Control</string>
-    <string name="benchmark_status">Connection Status</string>
-    <string name="benchmark_test">Test Connection</string>
-    <string name="benchmark_start">Start Capture</string>
-    <string name="benchmark_stop">Stop Capture</string>
 
     <string-array name="position_entries">
         <item>Top Left</item>

@@ -10,21 +10,22 @@
     <string name="enable_overlay_title">Bật công tắc chính</string>
     <string name="enable_overlay_summary">Bật lớp phủ toàn cầu</string>
     <string name="target_app_title">Chọn ứng dụng</string>
-    <string name="target_app_summary">Chọn ứng dụng sẽ hiển thị lớp phủ</string>
 
     <string name="category_daemon">Cấu hình Daemon</string>
     <string name="enable_daemon_title">Bật Mesa Overlay Daemon</string>
     <string name="enable_daemon_summary">Bắt buộc để thống kê Tổng tải CPU</string>
     <string name="daemon_status_title">Trạng thái Daemon</string>
-    
+
     <!-- Dynamic status strings -->
-    <string name="apps_selected">Đã chọn %1$d ứng dụng</string>
+    <plurals name="apps_selected">
+        <item quantity="other">Đã chọn %1$d ứng dụng</item>
+    </plurals>
     <string name="not_set">Chưa thiết lập</string>
     <string name="daemon_status_running">Đang chạy</string>
+    <string name="daemon_status_restarting">Đang khởi động lại</string>
     <string name="daemon_status_stopped">Đã dừng</string>
     <string name="daemon_status_unknown">Không xác định</string>
     <string name="warning_disable_cpu_load">Hãy tắt Tổng tải CPU để vô hiệu hóa dịch vụ</string>
-    <string name="warning_config_truncated">Cảnh báo: Cấu hình MesaOverlay đã vượt quá 91 ký tự và bị cắt bớt!</string>
     <string name="starting_daemon_for_cpu">Đang khởi động daemon cho thống kê CPU...</string>
 
     <!-- Main menu strings -->
@@ -39,13 +40,17 @@
     <string name="options_category_custom">Tùy chỉnh</string>
 
     <!-- CUSTOM OPTIONS -->
-    <string name="opt_fps_sampling_period">Chu kỳ lấy mẫu FPS (us)</string>
-    <string name="opt_output_file">Đường dẫn tệp đầu ra</string>
+    <string name="opt_fps_sampling_period">Chu kỳ lấy mẫu FPS (ms)</string>
     <string name="opt_position">Vị trí lớp phủ</string>
     <string name="opt_width">Chiều rộng lớp phủ</string>
     <string name="opt_height">Chiều cao lớp phủ</string>
     <string name="opt_no_display">Vô hiệu hóa hiển thị</string>
-    <string name="opt_control">Đường dẫn điều khiển Socket</string>
+
+    <string name="summary_ms_default">%1$d ms (Mặc định)</string>
+    <string name="summary_ms_value">%1$d ms</string>
+    <string name="summary_px_default">%1$d px (Mặc định)</string>
+    <string name="summary_px_value">%1$d px</string>
+    <string name="invalid_number_range">Vui lòng nhập một số từ %1$d đến %2$d</string>
 
     <!-- BOOLEAN OPTIONS -->
     <string name="opt_device">Thông tin thiết bị</string>
@@ -82,12 +87,6 @@
     <string name="opt_tess_eval_invocations">Gọi Đánh giá Khảm (Tessellation Evaluation Invocations)</string>
     <string name="opt_compute_invocations">Gọi Shader Tính toán (Compute Shader Invocations)</string>
     <string name="opt_gpu_timing">Thời gian GPU</string>
-
-    <string name="category_benchmark">Đánh giá hiệu năng &amp; Điều khiển</string>
-    <string name="benchmark_status">Trạng thái kết nối</string>
-    <string name="benchmark_test">Kiểm tra kết nối</string>
-    <string name="benchmark_start">Bắt đầu thu thập</string>
-    <string name="benchmark_stop">Dừng thu thập</string>
 
     <string-array name="position_entries">
         <item>Góc trên bên trái</item>
