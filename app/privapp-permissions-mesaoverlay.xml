@@ -1,10 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <permissions>
     <privapp-permissions package="org.blisslabs.mesaoverlay">
-        <permission name="android.permission.WRITE_SECURE_SETTINGS" />
         <permission name="android.permission.SET_ACTIVITY_WATCHER" />
-        <permission name="android.permission.INTERACT_ACROSS_USERS_FULL" />
-        <permission name="android.permission.PACKAGE_USAGE_STATS" />
-        <permission name="android.permission.START_ACTIVITIES_FROM_BACKGROUND" />
     </privapp-permissions>
 </permissions>
