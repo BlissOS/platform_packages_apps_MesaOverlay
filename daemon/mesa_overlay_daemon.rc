@@ -2,7 +2,5 @@ service mesa_overlay_daemon /system_ext/bin/mesa_overlay_daemon
     class main
     user system
     group system
-    capabilities SYS_ADMIN
     seclabel u:r:mesa_overlay_daemon:s0
     disabled
-    oneshot
