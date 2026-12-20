@@ -6,7 +6,7 @@ Welcome! If you are an AI agent contributing to the `MesaOverlay` project, pleas
 - **MesaOverlay** is an Android system application (and accompanying daemon/libraries) built for BlissOS. 
 - It configures the Mesa Vulkan layer (`libVkLayer_MESA_overlay.so`) dynamically using Android System Properties.
 - The UI is designed to feel natively integrated into Android's Developer Options. Avoid using external UI libraries (like Material Components) or custom launcher intents. Stick to `Theme.Settings` and standard `PreferenceFragmentCompat`.
-- Be acutely aware of Android's **91-character system property limit** when dealing with configuration strings.
+- Be acutely aware of Android's **91-character per-property value limit**. Configurations exceeding 91 bytes must be split across consecutive `.001`, `.002`, ... properties (matching Mesa's `os_get_android_option()`), formatted with `Locale.US`, with all stale trailing chunks cleared to avoid hole warnings.
 - Be aware that Vulkan layers execute within the target application's process. The overlay inherits the target app's permissions and SELinux context.
 
 ## Git Committing Rules
@@ -27,15 +27,15 @@ When creating or modifying commits for this repository, **you MUST strictly foll
 
 Example:
 ```text
-MesaOverlay: Implement dynamic property truncation
+MesaOverlay: Support split properties for long configs
 
-The Android property service enforces a strict 91-character limit on
-system properties. If the Mesa overlay configuration string exceeds
-this limit, the system property write fails and the overlay breaks.
+Android enforces a 91-byte limit on individual system property values.
+Mesa's os_get_option() now concatenates consecutive .001, .002, ...
+properties to support longer configuration strings.
 
-This patch introduces a length-check before writing the property. If
-the configuration exceeds 91 characters, it safely truncates the
-string and posts a Toast warning to the user.
+Split debug.mesa.vk.layer.mesa.overlay.config into 91-character chunks
+when needed and clear any stale trailing chunks when shrinking or
+disabling the overlay.
 
 Signed-off-by: hmtheboy154 <buingoc67@gmail.com>
 ```
